@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ticker-collector
+
+server:
+  port: 8080
+
+clickhouse:
+  url: jdbc:clickhouse://localhost:8123/binance
+  username: default
+  password: ""
+
+binance:
+  symbols:
+    - btcusdt
+    - ethusdt
+  websocket:
+    base-url: wss://stream.binance.com:9443/ws
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info,metrics
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.binancetrading: DEBUG
